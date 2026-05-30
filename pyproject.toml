@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pdf2md"
+version = "0.1.0"
+description = "PDF·Word·이미지 등 문서를 LLM 토큰 절약형 Markdown으로 바꿔주는 초간단 라이브러리 (markitdown 기반)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "wooriszhome", email = "wooriszhome@gmail.com" }]
+keywords = ["markdown", "pdf", "docx", "ocr", "llm", "tokens", "markitdown"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+
+# 기본 설치만 해도 PDF / Word / PPT / Excel / 이미지 / HTML 변환이 동작하도록
+# markitdown 의 주요 변환 의존성을 한 번에 포함한다.
+dependencies = [
+    "markitdown[pdf,docx,pptx,xlsx,xls]>=0.1.1",
+]
+
+[project.optional-dependencies]
+# 정확한 토큰 카운팅(OpenAI tiktoken). 없으면 근사치로 자동 폴백.
+tokens = ["tiktoken>=0.7.0"]
+# 이미지 LLM 캡션(설명문) 생성용 OpenAI 클라이언트.
+llm = ["openai>=1.0.0"]
+# 전부.
+all = ["tiktoken>=0.7.0", "openai>=1.0.0"]
+
+[project.scripts]
+pdf2md = "pdf2md.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/wooriszhome/pdf2md"
+Source = "https://github.com/wooriszhome/pdf2md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pdf2md"]
