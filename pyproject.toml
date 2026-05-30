@@ -36,8 +36,8 @@ all = ["tiktoken>=0.7.0", "openai>=1.0.0"]
 pdf2md = "pdf2md.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/wooriszhome/pdf2md"
-Source = "https://github.com/wooriszhome/pdf2md"
+Homepage = "https://github.com/MacTechIN/save_token_library"
+Source = "https://github.com/MacTechIN/save_token_library"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pdf2md"]

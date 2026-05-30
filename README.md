@@ -30,21 +30,24 @@ LLM 에 PDF/워드/이미지를 그대로 넣을 수 없고, 텍스트로 풀면
 별도 PyPI 등록 없이 **깃 저장소에서 바로** 설치할 수 있습니다.
 
 ```bash
-pip install "git+https://github.com/wooriszhome/pdf2md.git"
+pip install "git+https://github.com/MacTechIN/save_token_library.git"
 ```
 
 옵션 기능까지:
 
 ```bash
 # 정확한 토큰 카운팅(tiktoken) + 이미지 LLM 캡션(openai)
-pip install "pdf2md[all] @ git+https://github.com/wooriszhome/pdf2md.git"
+pip install "pdf2md[all] @ git+https://github.com/MacTechIN/save_token_library.git"
 ```
+
+> 설치되는 import 패키지 이름은 `pdf2md` 입니다 (저장소 이름과 다름).
+> 즉 설치 후엔 `import pdf2md` 로 사용합니다.
 
 ### 2) 로컬 소스에서 설치
 
 ```bash
-git clone https://github.com/wooriszhome/pdf2md.git
-cd pdf2md
+git clone https://github.com/MacTechIN/save_token_library.git
+cd save_token_library
 pip install -e .          # 개발용(editable)
 # 또는
 pip install .
